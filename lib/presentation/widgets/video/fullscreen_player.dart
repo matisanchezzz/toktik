@@ -51,7 +51,6 @@ class _FullscreenPlayerState extends State<FullscreenPlayer> {
             }
             controller.play();
           },
-
           child: AspectRatio(
             aspectRatio: controller.value.aspectRatio,
             child: Stack(
@@ -74,15 +73,15 @@ class _FullscreenPlayerState extends State<FullscreenPlayer> {
 class _VideoCaption extends StatelessWidget {
   final String caption;
 
-  const _VideoCaption({super.key, required this.caption});
+  const _VideoCaption({required this.caption});
 
   @override
   Widget build(BuildContext context) {
-    final Size = MediaQuery.of(context).size;
+    final size = MediaQuery.of(context).size;
     final titleStyle = Theme.of(context).textTheme.titleLarge;
 
     return SizedBox(
-      width: Size.width * 0.6,
+      width: size.width * 0.6,
       child: Text(caption, maxLines: 2, style: titleStyle),
     );
   }
